@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Админка Карманной Артиллерии</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Pocket Artillery Control</p>
+          <h1>Администрирование игры</h1>
+          <p class="muted">Игроки, комнаты, сообщения, акции, версии, резервная копия и перезапуск локального сервера.</p>
+        </div>
+        <div class="auth">
+          <label>Admin key</label>
+          <input id="adminKey" type="password" value="admin123" />
+          <button id="saveKeyBtn">Подключить</button>
+          <label class="toggle"><input id="autoRefresh" type="checkbox" /> Автообновление 10 сек.</label>
+        </div>
+      </header>
+
+      <section class="grid">
+        <article class="panel status">
+          <h2>Статус сервера</h2>
+          <div id="statusGrid" class="stats"></div>
+          <p id="serverClock" class="muted small"></p>
+          <div class="actions">
+            <button id="refreshBtn">Обновить</button>
+            <button id="exportBtn">Экспорт backup</button>
+            <button id="restartBtn" class="danger">Перезапустить сервер</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>Быстрые действия</h2>
+          <div class="quick-grid">
+            <button data-template="event">Ивент на сегодня</button>
+            <button data-template="maintenance">Техработы</button>
+            <button data-template="rewards">Бонус к наградам</button>
+            <button data-template="promo">Промокод дня</button>
+          </div>
+          <p id="quickHint" class="muted small">Шаблоны заполняют поля ниже, после этого можно отредактировать текст вручную.</p>
+        </article>
+
+        <article class="panel">
+          <h2>Сообщение игрокам</h2>
+          <textarea id="messageText" placeholder="Например: Сегодня двойные награды за победы"></textarea>
+          <div class="row">
+            <select id="messageLevel">
+              <option value="info">Инфо</option>
+              <option value="warning">Важное</option>
+              <option value="event">Ивент</option>
+            </select>
+            <button id="sendMessageBtn">Опубликовать</button>
+          </div>
+          <div id="messagesList" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Акции и промокоды</h2>
+          <input id="promoCode" placeholder="Код, например FRONT2026" />
+          <input id="promoTitle" placeholder="Название акции" />
+          <input id="promoReward" placeholder="Награда, например coins:500,gems:5" />
+          <input id="promoExpires" placeholder="Истекает, например 2026-06-10T23:59:00" />
+          <button id="createPromoBtn">Создать акцию</button>
+          <div id="promosList" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Версия игры</h2>
+          <input id="releaseVersion" placeholder="v0.34.0-admin" />
+          <textarea id="releaseNotes" placeholder="Что изменилось в обновлении"></textarea>
+          <button id="publishReleaseBtn">Записать версию</button>
+          <div id="releasesList" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Игроки</h2>
+          <div id="playersList" class="list compact"></div>
+        </article>
+
+        <article class="panel wide">
+          <h2>Онлайн комнаты</h2>
+          <div id="roomsList" class="rooms"></div>
+        </article>
+      </section>
+    </main>
+    <script src="admin.js?v=5"></script>
+  </body>
+</html>

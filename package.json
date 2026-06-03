@@ -1,0 +1,16 @@
+{
+  "name": "pocket-artillery-phaser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check src/main.js",
+    "check:admin": "node --check admin.js",
+    "check:server": "node --check server.mjs",
+    "check:all": "npm run check && npm run check:admin && npm run check:server"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  }
+}

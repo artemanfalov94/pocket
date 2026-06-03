@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: pocket-artillery
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /var/data
+      - key: ADMIN_KEY
+        generateValue: true
+    disk:
+      name: pocket-artillery-data
+      mountPath: /var/data
+      sizeGB: 1

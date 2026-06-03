@@ -1,0 +1,49 @@
+:root {
+  color-scheme: dark;
+  --bg: #070b12;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#game-root {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 72% 12%, rgba(255, 209, 102, 0.16), transparent 26%),
+    linear-gradient(160deg, #070b12, #101827 52%, #19100d);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  touch-action: none;
+  user-select: none;
+}
+
+canvas {
+  display: block;
+}
+
+#boot-status {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #f5f7fb;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 209, 102, 0.18), transparent 28%),
+    linear-gradient(160deg, #070b12, #101827 52%, #19100d);
+  font: 900 24px Inter, system-ui, sans-serif;
+  text-align: center;
+}
+
+body.game-ready #boot-status {
+  display: none;
+}
